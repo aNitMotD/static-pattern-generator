@@ -149,3 +149,14 @@ Windows 개발 빌드 `d65878e7c9`에서는 위 세 조건을 각각 10회 실�
 재현 명령어, 입력 샘플, 반복 실행 결과, 조건별 비교 실험 및 추가 진단 자료는 위 이슈에 제출했다.
 
 내부 종료 조건에 관한 분석은 원인 가설이며, 다른 코덱과 인코딩 방식, 실시간 스트리밍 및 일반적인 영상 제작 환경에서의 영향 범위는 확인되지 않았다.
+
+## 라이선스
+
+Copyright (c) 2026 aNitMotD
+
+- 코드 및 실행 스크립트 — [MIT License](https://opensource.org/license/mit)
+- 문서, 패턴 정의 및 검사 결과표 — [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+FFmpeg와 FFprobe에는 각 배포본의 라이선스가 적용된다.
+
+자세한 적용 범위는 [LICENSE.md](LICENSE.md)를 참조한다.
