@@ -150,6 +150,10 @@ Windows 개발 빌드 `d65878e7c9`에서는 위 세 조건을 각각 10회 실�
 
 내부 종료 조건에 관한 분석은 원인 가설이며, 다른 코덱과 인코딩 방식, 실시간 스트리밍 및 일반적인 영상 제작 환경에서의 영향 범위는 확인되지 않았다.
 
+### 생성 과정 해석본
+
+[Static Pattern Generator 해석본](https://github.com/aNitMotD/structural-motifs/blob/main/interpretations/00015_%EB%8F%84%EA%B5%AC%EC%A0%9C%EC%9E%91_Static%20Pattern%20Generator.ko.md)에는 영상 30프레임과 무음 AAC 375패킷을 각각 반복 단위로 정한 과정과, 반복 단위를 비교하다가 프레임 누락을 발견한 경위를 기록했다.
+
 ## 라이선스
 
 Copyright (c) 2026 aNitMotD
