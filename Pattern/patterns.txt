@@ -1,0 +1,12 @@
+# UTF-8 | 번호 | 표시 이름 | 종류 | 시작 Y | 끝 Y | 옵션
+# Y 64 = Black, 940 = White. 옵션은 아래 패턴별로 다릅니다.
+1 | Full White | solid | 940 | 940 | 0
+2 | White Ramp | ramp | 64 | 940 | 0
+3 | Full Black | solid | 64 | 64 | 0
+4 | Gray 50% | solid | 502 | 502 | 0
+5 | Reverse Ramp | ramp | 940 | 64 | 0
+6 | Gray Steps 16 | steps | 64 | 940 | 16
+7 | Near White Ramp | ramp | 852 | 940 | 0
+8 | Near Black Ramp | ramp | 64 | 152 | 0
+9 | Checkerboard | checker | 64 | 940 | 120
+10 | White Window 10% | window | 64 | 940 | 10

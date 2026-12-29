@@ -1,0 +1,45 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pattern · HDR10</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101215;color:#f2f4f7;font:15px/1.55 "Segoe UI","Malgun Gothic",sans-serif}main{max-width:1320px;margin:auto;padding:3vw 4vw}header,form,footer,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,footer{justify-content:space-between}h1{font-size:30px;letter-spacing:-1px;margin:2px 0 6px}small,footer,p{color:#abb3bc}b{color:#80eed0;font:600 13px monospace;letter-spacing:1px}button,input,select{font:inherit;color:inherit;padding:11px 16px;border:1px solid #40464e;background:#20242a;border-radius:8px}button{cursor:pointer}button:hover,input:focus,button:focus-visible{border-color:#80eed0;outline:1px solid #80eed0}button:disabled{cursor:wait;opacity:.58}input{width:93px;background:#101215}#go{background:#80eed0;color:#092720;font-weight:bold}form{margin:24px 0 12px;padding:16px;background:#1b1f24;border-radius:12px}#msg{font-size:14px;margin-left:5px;overflow-wrap:anywhere;color:#a8e6d3}section{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:20px 0}section button{text-align:left;padding:0;overflow:hidden;border-radius:10px}img{display:block;width:100%;aspect-ratio:16/9}article{padding:12px}.line{font-weight:600;gap:9px}article small{display:block;margin-top:4px;font:12px monospace}footer{font-size:13px;margin-top:26px;border-top:1px solid #323841;padding:14px 0}p{margin:0;font-size:13px}@media(max-width:1050px){section{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:680px){section{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.line{font-size:13px}main{padding:18px}}
+</style>
+<main><header><div><b>HDR10 &nbsp; / &nbsp; PATTERN</b><h1>테스트 패턴 생성기</h1><p>3840 × 2160　·　30 fps　·　HEVC Main 10　·　무음 AAC　·　MKV</p></div>
+<button id="folder">저장 폴더 열기 ↗</button></header>
+<form><label for="num">패턴 번호</label><input id="num" inputmode="numeric" placeholder="01" required autofocus><select id="duration" aria-label="영상 길이"><option value="3600">1시간</option><option value="1800">30분</option><option value="600">10분</option><option value="30">30초</option><option value="10">10초</option></select><label title="ffprobe 필요"><input type="checkbox" id="verify" style="width:auto;accent-color:#80eed0"> 생성 후 검증</label><button id="go">영상 생성</button><span id="msg" role="status">목록을 읽는 중…</span></form>
+<p>카드를 누르면 바로 생성됩니다. 미리보기는 신호값을 회색으로 표시하며 실제 HDR 밝기와 다릅니다.</p>
+<section></section><footer><span>BT.2020 &nbsp; / &nbsp; PQ &nbsp; / &nbsp; Y 64–940 &nbsp; / &nbsp; Cb Cr 512</span><span>patterns.txt 수정 후 F5로 갱신</span></footer></main>
+<script>
+const $=s=>document.querySelector(s),msg=$('#msg'),input=$('#num');
+let list=[],rev='',busy=false;
+async function api(path,n=''){
+ const r=await fetch('/'+path,{method:'POST',headers:{'X-Verify':$('#verify').checked?'1':'0','X-Seconds':$('#duration').value,'X-Key':'__TOKEN__','X-Number':String(n),'X-Rev':rev}});
+ const a=await r.json();if(!r.ok)throw Error(a.error||'새로고침 후 다시 시도하세요.');return a;
+}
+async function load(){
+ if(location.protocol==='file:'){msg.textContent='Start.cmd를 실행하세요.';return}
+ const a=await api('list');list=a.items;rev=a.rev;
+ for(const [n,name,type,x,y,k,png] of list){
+ const card=document.createElement('button');
+ card.innerHTML='<img alt=""><article><div class="line"><b></b><span></span></div><small></small></article>';
+ card.querySelector('img').src='data:image/png;base64,'+png;
+ card.querySelector('b').textContent=String(n).padStart(2,'0');
+ card.querySelector('span').textContent=name;
+ card.querySelector('small').textContent='Y '+x+(x===y?'':(type==='ramp'||type==='steps'?' → ':' / ')+y);
+ card.onclick=()=>make(n);$('section').append(card);
+ }
+ msg.textContent='번호 입력 후 Enter 또는 카드 클릭';
+}
+function fail(e){msg.textContent=e.message==='Failed to fetch'?'Start.cmd 실행 상태를 확인하세요.':e.message}
+async function make(n){
+ if(busy)return;
+ const item=list.find(a=>a[0]===n);
+ if(!item){msg.textContent='목록에 있는 번호를 입력하세요.';input.select();return}
+ busy=true;input.value=n;msg.textContent=item[1]+' 생성 중… 실행 창에서 진행률을 확인하세요.';
+ document.querySelectorAll('button,input,select').forEach(b=>b.disabled=true);
+ try{const a=await api('make',n);msg.textContent=($('#verify').checked?'검증 통과 · ':'저장 완료 · ')+'output/'+a.file}
+ catch(e){fail(e)}
+ finally{busy=false;document.querySelectorAll('button,input,select').forEach(b=>b.disabled=false);input.select()}
+}
+$('form').onsubmit=e=>{e.preventDefault();make(Number(input.value))};
+$('#folder').onclick=()=>api('folder').catch(fail);load().catch(fail)
+</script></html>

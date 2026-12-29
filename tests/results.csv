@@ -1,0 +1,21 @@
+linux_ffmpeg,stage,pattern,requested_s,mkv_s,video_packets,aac_packets,pts_vs_rounded_ms,hdr10
+7.1.6,generate,Full White,3600,3600.000,108000,168750,0,pass
+7.1.6,generate,White Ramp,10,10.005,300,469,0,pass
+7.1.6,generate,Full Black,11,11.008,330,516,0,pass
+7.1.6,generate,Gray 50%,12,12.010,360,563,0,pass
+7.1.6,generate,Reverse Ramp,13,13.013,390,610,0,pass
+7.1.6,generate,Gray Steps 16,14,14.016,420,657,0,pass
+7.1.6,generate,Near White Ramp,15,15.018,450,704,0,pass
+7.1.6,generate,Near Black Ramp,16,16.000,480,750,0,pass
+7.1.6,generate,Checkerboard,17,17.002,510,797,0,pass
+7.1.6,generate,White Window 10%,30,30.016,900,1407,0,pass
+7.1.6,web_api,Full White,10,10.005,300,469,0,pass
+9.1,remux,Full White,10,10.005,300,469,0,pass
+9.1,remux,Full White,11,11.008,330,516,0,pass
+9.1,remux,Full White,12,12.010,360,563,0,pass
+9.1,remux,Full White,13,13.013,390,610,0,pass
+9.1,remux,Full White,14,14.016,420,657,0,pass
+9.1,remux,Full White,15,15.018,450,704,0,pass
+9.1,remux,Full White,16,16.000,480,750,0,pass
+9.1,remux,Full White,17,17.002,510,797,0,pass
+9.1,remux,Full White,3600,3600.000,108000,168750,0,pass

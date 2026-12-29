@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+Pattern/output/
+Pattern/*.exe
+Pattern/*.dll
+.DS_Store
+Thumbs.db
