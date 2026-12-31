@@ -271,6 +271,8 @@ FFmpeg 9.1에서는 두 스트림의 시크 시작 위치가 서로 달라지는
 
 [Static Pattern Generator 해석본](https://github.com/aNitMotD/structural-motifs/blob/main/interpretations/00015_%EB%8F%84%EA%B5%AC%EC%A0%9C%EC%9E%91_Static%20Pattern%20Generator.ko.md)에는 영상 30프레임과 무음 AAC 375패킷을 각각 반복 단위로 정한 과정과, 반복 단위를 비교하다가 프레임 누락을 발견한 경위를 기록했다.
 
+또한 FFmpeg PR #27422의 수정안 검증 과정에서 별도의 MOV 시크 문제를 발견하고, 시작 위치 결정과 종료 조건을 분리하여 분석한 과정 및 최신 브랜치에서의 교차 검증 결과를 기록했다.
+
 ## 라이선스
 
 Copyright (c) 2026 aNitMotD
