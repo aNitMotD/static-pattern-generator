@@ -267,11 +267,13 @@ FFmpeg 9.1에서는 두 스트림의 시크 시작 위치가 서로 달라지는
 
 시작 위치의 불일치는 최신 개발 버전에서 이미 해소된 것으로 확인된 시험 조건이므로 별도의 신규 이슈를 등록하지 않았다.
 
+### 추가 검증 — 영상과 오디오를 결합할 때의 `-shortest`
+
+2027년 1월 1일, 제보에 사용한 239프레임 HEVC 영상과 재생 시간이 같은 무음 AAC를 로컬 파일로 준비했다. Linux의 FFmpeg 9.1 원본에서는 `-frames`를 지정하지 않아도 `-c copy -shortest`로 결합할 때 10회 중 9회, `-c:v libx264 -c:a copy -shortest`로 영상을 다시 인코딩할 때 10회 모두 영상 프레임이 누락됐다. 두 조건에서 각각 `-shortest`를 빼거나 PR #27422의 수정안을 적용하면 매번 239프레임이 모두 남았다. 생성기의 최종 결합 단계에서는 `-shortest`를 사용하지 않는다. [이슈 #27410](https://code.ffmpeg.org/FFmpeg/FFmpeg/issues/27410)에 조건별 비교 결과를 추가했다.
+
 ### 생성 과정 해석본
 
 [Static Pattern Generator 해석본](https://github.com/aNitMotD/structural-motifs/blob/main/interpretations/00015_%EB%8F%84%EA%B5%AC%EC%A0%9C%EC%9E%91_Static%20Pattern%20Generator.ko.md)에는 영상 30프레임과 무음 AAC 375패킷을 각각 반복 단위로 정한 과정과, 반복 단위를 비교하다가 프레임 누락을 발견한 경위를 기록했다.
-
-또한 FFmpeg PR #27422의 수정안 검증 과정에서 별도의 MOV 시크 문제를 발견하고, 시작 위치 결정과 종료 조건을 분리하여 분석한 과정 및 최신 브랜치에서의 교차 검증 결과를 기록했다.
 
 ## 라이선스
 
